@@ -1,0 +1,6 @@
+owner: kailash.s.malani
+backup: malanikailash
+domain: accounting
+tier: 1
+kind: dashboard
+cost_tag: accounting-vendor-spend
