@@ -7,6 +7,3 @@ resources:
       dataset_catalog: ${var.citizen_catalog}
       dataset_schema: default
       embed_credentials: false
-      permissions:
-        - level: CAN_RUN
-          group_name: accounting-users
