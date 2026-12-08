@@ -1,0 +1,109 @@
+{
+  "datasets": [
+    {
+      "name": "ap_ageing",
+      "displayName": "AP ageing",
+      "queryLines": [
+        "SELECT v.vendor_name, i.invoice_id, i.amount, i.due_date,\n",
+        "       DATEDIFF(CURRENT_DATE(), i.due_date) AS days_overdue,\n",
+        "       CASE WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 0 THEN 'Current'\n",
+        "            WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 30 THEN '1-30 days'\n",
+        "            ELSE '30+ days' END AS ageing_bucket\n",
+        "FROM gold.accounting.fct_invoice i\n",
+        "JOIN gold.accounting.dim_vendor v ON v.vendor_id = i.vendor_id\n",
+        "WHERE i.status = 'OPEN'\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "page1",
+      "displayName": "AP ageing",
+      "layout": [
+        {
+          "widget": {
+            "name": "tbl",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ap_ageing",
+                  "fields": [
+                    {
+                      "name": "vendor_name",
+                      "expression": "`vendor_name`"
+                    },
+                    {
+                      "name": "invoice_id",
+                      "expression": "`invoice_id`"
+                    },
+                    {
+                      "name": "amount",
+                      "expression": "`amount`"
+                    },
+                    {
+                      "name": "due_date",
+                      "expression": "`due_date`"
+                    },
+                    {
+                      "name": "days_overdue",
+                      "expression": "`days_overdue`"
+                    },
+                    {
+                      "name": "ageing_bucket",
+                      "expression": "`ageing_bucket`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "vendor_name",
+                    "displayName": "Vendor Name"
+                  },
+                  {
+                    "fieldName": "invoice_id",
+                    "displayName": "Invoice Id"
+                  },
+                  {
+                    "fieldName": "amount",
+                    "displayName": "Amount"
+                  },
+                  {
+                    "fieldName": "due_date",
+                    "displayName": "Due Date"
+                  },
+                  {
+                    "fieldName": "days_overdue",
+                    "displayName": "Days Overdue"
+                  },
+                  {
+                    "fieldName": "ageing_bucket",
+                    "displayName": "Ageing Bucket"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Open invoices"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}
