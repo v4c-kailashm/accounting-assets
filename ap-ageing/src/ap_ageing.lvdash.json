@@ -1,8 +1,8 @@
 {
   "datasets": [
     {
-      "displayName": "AP ageing",
       "name": "ap_ageing",
+      "displayName": "AP ageing",
       "queryLines": [
         "SELECT v.vendor_name, i.invoice_id, i.amount, i.due_date,\n",
         "       DATEDIFF(CURRENT_DATE(), i.due_date) AS days_overdue,\n",
@@ -17,15 +17,10 @@
   ],
   "pages": [
     {
+      "name": "page1",
       "displayName": "AP ageing",
       "layout": [
         {
-          "position": {
-            "height": 8,
-            "width": 6,
-            "x": 0,
-            "y": 0
-          },
           "widget": {
             "name": "tbl",
             "queries": [
@@ -33,76 +28,81 @@
                 "name": "main_query",
                 "query": {
                   "datasetName": "ap_ageing",
-                  "disaggregated": true,
                   "fields": [
                     {
-                      "expression": "`vendor_name`",
-                      "name": "vendor_name"
+                      "name": "vendor_name",
+                      "expression": "`vendor_name`"
                     },
                     {
-                      "expression": "`invoice_id`",
-                      "name": "invoice_id"
+                      "name": "invoice_id",
+                      "expression": "`invoice_id`"
                     },
                     {
-                      "expression": "`amount`",
-                      "name": "amount"
+                      "name": "amount",
+                      "expression": "`amount`"
                     },
                     {
-                      "expression": "`due_date`",
-                      "name": "due_date"
+                      "name": "due_date",
+                      "expression": "`due_date`"
                     },
                     {
-                      "expression": "`days_overdue`",
-                      "name": "days_overdue"
+                      "name": "days_overdue",
+                      "expression": "`days_overdue`"
                     },
                     {
-                      "expression": "`ageing_bucket`",
-                      "name": "ageing_bucket"
+                      "name": "ageing_bucket",
+                      "expression": "`ageing_bucket`"
                     }
-                  ]
+                  ],
+                  "disaggregated": true
                 }
               }
             ],
             "spec": {
+              "version": 1,
+              "widgetType": "table",
               "encodings": {
                 "columns": [
                   {
-                    "displayName": "Vendor Name",
-                    "fieldName": "vendor_name"
+                    "fieldName": "vendor_name",
+                    "displayName": "Vendor Name"
                   },
                   {
-                    "displayName": "Invoice Id",
-                    "fieldName": "invoice_id"
+                    "fieldName": "invoice_id",
+                    "displayName": "Invoice Id"
                   },
                   {
-                    "displayName": "Amount",
-                    "fieldName": "amount"
+                    "fieldName": "amount",
+                    "displayName": "Amount"
                   },
                   {
-                    "displayName": "Due Date",
-                    "fieldName": "due_date"
+                    "fieldName": "due_date",
+                    "displayName": "Due Date"
                   },
                   {
-                    "displayName": "Days Overdue",
-                    "fieldName": "days_overdue"
+                    "fieldName": "days_overdue",
+                    "displayName": "Days Overdue"
                   },
                   {
-                    "displayName": "Ageing Bucket",
-                    "fieldName": "ageing_bucket"
+                    "fieldName": "ageing_bucket",
+                    "displayName": "Ageing Bucket"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
                 "title": "Open invoices"
-              },
-              "version": 1,
-              "widgetType": "table"
+              }
             }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 8
           }
         }
       ],
-      "name": "page1",
       "pageType": "PAGE_TYPE_CANVAS"
     }
   ]
