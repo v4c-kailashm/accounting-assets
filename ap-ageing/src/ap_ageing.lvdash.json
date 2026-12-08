@@ -4,7 +4,7 @@
       "displayName": "AP ageing",
       "name": "ap_ageing",
       "queryLines": [
-        "SELECT v.vendor_name, i.invoice_id, i.amount, i.due_date,\n",
+        "SELECT v.vendor_name, v.contact_email, i.invoice_id, i.amount, i.due_date,\n",
         "       DATEDIFF(CURRENT_DATE(), i.due_date) AS days_overdue,\n",
         "       CASE WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 0 THEN 'Current'\n",
         "            WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 30 THEN '1-30 days'\n",
