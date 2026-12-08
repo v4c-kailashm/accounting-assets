@@ -3,10 +3,10 @@ resources:
     ap_ageing:
       display_name: "AP ageing"
       file_path: ../src/ap_ageing.lvdash.json
-      warehouse_id: 5d2803d61cc2e95c
+      warehouse_id: ${var.warehouse_id}
       dataset_catalog: ${var.citizen_catalog}
       dataset_schema: default
       embed_credentials: false
       permissions:
         - level: CAN_RUN
-          user_name: someone@example.com
+          group_name: accounting-users

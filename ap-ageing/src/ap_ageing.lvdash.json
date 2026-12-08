@@ -4,12 +4,12 @@
       "displayName": "AP ageing",
       "name": "ap_ageing",
       "queryLines": [
-        "SELECT v.vendor_name, v.contact_email, i.invoice_id, i.amount, i.due_date,\n",
+        "SELECT v.vendor_name, i.invoice_id, i.amount, i.due_date,\n",
         "       DATEDIFF(CURRENT_DATE(), i.due_date) AS days_overdue,\n",
         "       CASE WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 0 THEN 'Current'\n",
         "            WHEN DATEDIFF(CURRENT_DATE(), i.due_date) <= 30 THEN '1-30 days'\n",
         "            ELSE '30+ days' END AS ageing_bucket\n",
-        "FROM sandbox_accounting.x.invoices_tmp i\n",
+        "FROM gold.accounting.fct_invoice i\n",
         "JOIN gold.accounting.dim_vendor v ON v.vendor_id = i.vendor_id\n",
         "WHERE i.status = 'OPEN'\n"
       ]
