@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    vendor_spend:
+      display_name: "Vendor spend"
+      file_path: ../src/vendor_spend.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.citizen_catalog}
+      dataset_schema: default
+      embed_credentials: false
