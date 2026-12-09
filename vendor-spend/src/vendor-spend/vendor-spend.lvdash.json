@@ -1,0 +1,82 @@
+{
+  "datasets": [
+    {
+      "displayName": "Vendor spend",
+      "name": "vendor_spend",
+      "queryLines": [
+        "SELECT v.vendor_name, COUNT(i.invoice_id) AS open_invoices, SUM(i.amount) AS open_amount\n",
+        "FROM gold.accounting.fct_invoice i\n",
+        "JOIN gold.accounting.dim_vendor v ON v.vendor_id = i.vendor_id\n",
+        "WHERE i.status = 'OPEN'\n",
+        "GROUP BY v.vendor_name\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "displayName": "Vendor spend",
+      "layout": [
+        {
+          "position": {
+            "height": 8,
+            "width": 6,
+            "x": 0,
+            "y": 0
+          },
+          "widget": {
+            "name": "tbl",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "vendor_spend",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "expression": "`vendor_name`",
+                      "name": "vendor_name"
+                    },
+                    {
+                      "expression": "`open_invoices`",
+                      "name": "open_invoices"
+                    },
+                    {
+                      "expression": "`open_amount`",
+                      "name": "open_amount"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Vendor Name",
+                    "fieldName": "vendor_name"
+                  },
+                  {
+                    "displayName": "Open Invoices",
+                    "fieldName": "open_invoices"
+                  },
+                  {
+                    "displayName": "Open Amount",
+                    "fieldName": "open_amount"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Open amount by vendor"
+              },
+              "version": 1,
+              "widgetType": "table"
+            }
+          }
+        }
+      ],
+      "name": "page1",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}
