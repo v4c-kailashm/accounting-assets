@@ -1,0 +1,46 @@
+bundle:
+  name: vendor-spend
+include:
+  - resources/*.yml
+variables:
+  warehouse_id:
+    description: SQL warehouse for this target
+  citizen_catalog:
+    description: Domain catalog for this target
+  citizen_schema:
+    description: Schema for this project (the project name)
+targets:
+  staging:
+    mode: production
+    run_as:
+      service_principal_name: "6a1c633d-47eb-4120-a989-0f65111a2ec8"
+    workspace:
+      host: https://dbc-1e7c50c9-d097.cloud.databricks.com
+      root_path: /Workspace/citizen/accounting/staging/${bundle.name}
+    resources:
+      dashboards:
+        vendor-spend:
+          permissions:
+            - level: CAN_RUN
+              group_name: sbx-accounting
+    variables:
+      warehouse_id: 155b39321ad3d9e8
+      citizen_catalog: staging_accounting
+      citizen_schema: vendor-spend
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: "3092236e-25d2-4341-9495-41ed96f0b23f"
+    workspace:
+      host: https://dbc-a0d6d1a5-df08.cloud.databricks.com
+      root_path: /Workspace/citizen/accounting/prod/${bundle.name}
+    resources:
+      dashboards:
+        vendor-spend:
+          permissions:
+            - level: CAN_RUN
+              group_name: accounting-users
+    variables:
+      warehouse_id: 8a837ab4a465d182
+      citizen_catalog: prod_accounting
+      citizen_schema: vendor-spend
