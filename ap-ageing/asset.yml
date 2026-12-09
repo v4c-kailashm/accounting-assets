@@ -1,6 +1,0 @@
-owner: builder-a
-backup: builder-b
-domain: accounting
-tier: 1
-kind: dashboard
-cost_tag: accounting-ap
