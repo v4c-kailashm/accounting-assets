@@ -1,0 +1,44 @@
+bundle:
+  name: demo3
+include:
+  - resources/*.yml
+variables:
+  warehouse_id:
+    description: SQL warehouse for this target
+  citizen_catalog:
+    description: Domain catalog for this target
+  citizen_schema:
+    description: Schema for this project (the project name)
+targets:
+  staging:
+    mode: production
+    run_as:
+      service_principal_name: "b7d10a53-af5a-4858-a0d7-363b7091ed16"
+    workspace:
+      root_path: /Workspace/citizen/accounting/staging/${bundle.name}
+    resources:
+      dashboards:
+        vendor-invoices:
+          permissions:
+            - level: CAN_RUN
+              group_name: sbx-accounting
+    variables:
+      warehouse_id: 5d2803d61cc2e95c
+      citizen_catalog: citizen_stg_accounting
+      citizen_schema: demo3
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: "dc0b4e89-7138-4d14-a29b-3f9370c326c3"
+    workspace:
+      root_path: /Workspace/citizen/accounting/prod/${bundle.name}
+    resources:
+      dashboards:
+        vendor-invoices:
+          permissions:
+            - level: CAN_RUN
+              group_name: accounting-users
+    variables:
+      warehouse_id: 5d2803d61cc2e95c
+      citizen_catalog: citizen_prod_accounting
+      citizen_schema: demo3
