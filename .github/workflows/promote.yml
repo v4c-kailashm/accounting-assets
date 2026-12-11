@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   promote:
-    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@v4
+    uses: v4c-kailashm/citizen-platform/.github/workflows/promote.yml@feat/workflow-redesign
     with:
       sandbox_host: ${{ vars.DBX_SANDBOX_HOST }}
       sandbox_client_id: ${{ vars.DBX_SANDBOX_SP_CLIENT_ID }}
