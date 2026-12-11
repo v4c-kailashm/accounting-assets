@@ -1,0 +1,6 @@
+owner: a@x.com
+backup: b@x.com
+domain: accounting
+tier: bronze
+kind: dashboard
+cost_tag: probe
