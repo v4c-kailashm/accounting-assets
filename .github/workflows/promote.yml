@@ -14,4 +14,5 @@ jobs:
       sandbox_client_id: ${{ vars.DBX_SANDBOX_SP_CLIENT_ID }}
       prod_host: ${{ vars.DBX_PROD_HOST }}
       prod_client_id: ${{ vars.DBX_PROD_SP_CLIENT_ID }}
+      platform_ref: feat/workflow-redesign
     secrets: inherit
