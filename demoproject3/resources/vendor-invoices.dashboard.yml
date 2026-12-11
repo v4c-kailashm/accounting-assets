@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    vendor-invoices:
+      display_name: "Vendor Invoices"
+      file_path: ../src/vendor-invoices/vendor-invoices.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.citizen_catalog}
+      dataset_schema: ${var.citizen_schema}
+      embed_credentials: false
