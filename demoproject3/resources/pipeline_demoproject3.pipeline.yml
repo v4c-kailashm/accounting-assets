@@ -1,0 +1,10 @@
+resources:
+  pipelines:
+    pipeline_demoproject3:
+      name: demoproject3
+      catalog: ${var.citizen_catalog}
+      schema: ${var.citizen_schema}
+      serverless: true
+      libraries:
+        - file:
+            path: ../src/pipeline_demoproject3/invoice_summary.py
