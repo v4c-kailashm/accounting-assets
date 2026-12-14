@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    pipeline_payables-demo:
+      name: payables-demo
+      catalog: ${var.citizen_catalog}
+      schema: ${var.citizen_schema}
+      serverless: true
+      libraries:
+        - file:
+            path: ../src/pipeline_payables-demo/invoices_raw.py
+        - file:
+            path: ../src/pipeline_payables-demo/overdue_payables.py
