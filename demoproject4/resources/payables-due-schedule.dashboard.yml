@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    payables-due-schedule:
+      display_name: "Payables Due Schedule"
+      file_path: ../src/payables-due-schedule/payables-due-schedule.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.citizen_catalog}
+      dataset_schema: ${var.citizen_schema}
+      embed_credentials: false
