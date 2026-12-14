@@ -1,0 +1,11 @@
+resources:
+  apps:
+    demoproject4-payables-app:
+      name: ${var.app_demoproject4-payables-app}
+      description: demoproject4-payables-app
+      source_code_path: ../src/demoproject4-payables-app
+      resources:
+        - name: warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
